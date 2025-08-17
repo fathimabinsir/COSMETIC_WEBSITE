@@ -1,0 +1,97 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site2.master.cs" Inherits="cosmeticsproject.Site2" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Responsive Admin</title>
+    <!-- BOOTSTRAP STYLES-->
+    <link href="assets/css/bootstrap.css" rel="stylesheet" />
+    <!-- FONTAWESOME STYLES-->
+    <link href="assets/css/font-awesome.css" rel="stylesheet" />
+    <!-- CUSTOM STYLES-->
+    <link href="assets/css/custom.css" rel="stylesheet" />
+    <!-- GOOGLE FONTS-->
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css' />
+    <%--<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">--%>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .navbar-side {
+            height: 100vh; /* Full height */
+            min-height: 100vh;
+            overflow-y: auto;
+            background-color: white;
+            width: 220px;
+            flex-shrink: 0;
+            position: fixed;
+            top: 50px; /* height of top navbar */
+            left: 0;
+        }
+
+        #main-content {
+            margin-left: 220px; /* same as sidebar width */
+            padding: 20px;
+            flex-grow: 1;
+            margin-top: 50px; /* height of top navbar */
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+    </asp:ContentPlaceHolder>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body style="display: flex;">
+    <body>
+    <form id="form1" runat="server">
+        <!-- Top Navbar -->
+        <div class="navbar navbar-inverse navbar-fixed-top">
+            <div class="adjust-nav">
+                <div class="navbar-header">
+                    ...
+                </div>
+                <span class="logout-spn">
+                    <a href="userlanding.aspx" style="color:#fff;">LOGOUT</a>
+                </span>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div id="wrapper">
+            <!-- Sidebar -->
+            <nav class="navbar-default navbar-side" role="navigation">
+                <div class="sidebar-collapse">
+                    <ul class="nav" id="main-menu">
+                        <li class="active-link">
+                            <a href="admindashboard.aspx">CATEGORY</a>
+                        </li>
+                        <li>
+                            <a href="productdisplaypage.aspx">PRODUCT</a>
+                        </li>
+                        <li><a href="adminfeedbackaspx.aspx">FEEDBACK</a></li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <div id="main-content">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+            </div>
+        </div>
+    </form>
+        <%--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>--%>
+</body>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+﻿@model MVCproject.Models.InsertCls
+@{
+    ViewBag.Title = "insertpageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert Details</h2>
+<div>
+    @using (Html.BeginForm("insertclick", "DBinsert", FormMethod.Post))
+    {
+        <div>
+            <label>Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.name)
+            @Html.ValidationMessageFor(m => m.name)
+        </div>
+        <div>
+            <label>Age:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.age)
+            @Html.ValidationMessageFor(m => m.age)
+        </div>
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.addr)
+            @Html.ValidationMessageFor(m => m.addr)
+        </div>
+        <div>
+            <input type="submit" value="insert"/>
+            @Html.DisplayFor(m=>m.msg)
+        </div>
+    }
+</div>
+
